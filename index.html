@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharan Singh - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FBF8F3;
+            --beige: #E8DCC8;
+            --taupe: #B8A89C;
+            --terracotta: #D17A68;
+            --gold: #C9A961;
+            --charcoal: #2C2420;
+            --warm: #F5E6D3;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(251, 248, 243, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+
+        .nav-desktop {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-desktop a {
+            color: var(--charcoal);
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-desktop a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--terracotta);
+            transition: width 0.3s ease;
+        }
+
+        .nav-desktop a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--charcoal);
+        }
+
+        .nav-mobile {
+            display: none;
+            flex-direction: column;
+            background: rgba(251, 248, 243, 0.98);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--beige);
+            padding: 1rem 2rem;
+            gap: 1rem;
+        }
+
+        .nav-mobile a {
+            color: var(--charcoal);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-mobile a:hover {
+            color: var(--terracotta);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--warm) 50%, var(--cream) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .accent-line {
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--terracotta) 0%, var(--gold) 100%);
+            border-radius: 2px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 .highlight {
+            color: var(--terracotta);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--taupe);
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            opacity: 0.8;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--terracotta) 0%, var(--gold) 100%);
+            color: var(--cream);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(209, 122, 104, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--terracotta);
+            color: var(--terracotta);
+        }
+
+        .btn-secondary:hover {
+            background: var(--terracotta);
+            color: var(--cream);
+        }
+
+        .scroll-indicator {
+            font-size: 1.5rem;
+            color: var(--terracotta);
+            animation: bounce 2s infinite;
+            margin-top: 2rem;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            opacity: 0.7;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ABOUT */
+        .about {
+            background-color: var(--cream);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .image-placeholder {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--beige) 0%, var(--taupe) 100%);
+            border-radius: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--taupe);
+            font-size: 1.1rem;
+        }
+
+        .about-content h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            font-size: 1.05rem;
+            color: var(--charcoal);
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+            padding: 2rem 0;
+            border-top: 1px solid var(--beige);
+            border-bottom: 1px solid var(--beige);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--terracotta);
+        }
+
+        .stat-label {
+            color: var(--taupe);
+            font-size: 0.9rem;
+        }
+
+        /* PORTFOLIO */
+        .portfolio {
+            background-color: var(--warm);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.25rem;
+            border: none;
+            border-radius: 2rem;
+            background: var(--beige);
+            color: var(--charcoal);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--terracotta) 0%, var(--gold) 100%);
+            color: var(--cream);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(209, 122, 104, 0.3);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--cream);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-image {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, var(--beige) 0%, var(--taupe) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--taupe);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(209, 122, 104, 0.9);
+            color: var(--cream);
+            padding: 0.4rem 0.9rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.3rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 0.5rem;
+            color: var(--charcoal);
+        }
+
+        .project-content > p {
+            color: var(--charcoal);
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .project-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+            padding: 1rem 0;
+            border-top: 1px solid var(--beige);
+            border-bottom: 1px solid var(--beige);
+        }
+
+        .project-meta span {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--terracotta);
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        .project-meta p {
+            font-size: 0.9rem;
+            color: var(--charcoal);
+            opacity: 0.7;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+
+        /* SKILLS */
+        .skills {
+            background-color: var(--cream);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skills-card {
+            background: var(--warm);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .skills-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .skills-card h3 {
+            font-size: 1.3rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1.5rem;
+            color: var(--charcoal);
+        }
+
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .skill-header span:first-child {
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+
+        .skill-header span:last-child {
+            color: var(--terracotta);
+            font-weight: 700;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: var(--beige);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--terracotta) 0%, var(--gold) 100%);
+            border-radius: 4px;
+        }
+
+        /* CONTACT */
+        .contact {
+            background-color: var(--warm);
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background: var(--cream);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            text-align: center;
+        }
+
+        .info-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.2rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            color: var(--charcoal);
+            opacity: 0.7;
+        }
+
+        .contact-form {
+            background: var(--cream);
+            padding: 3rem;
+            border-radius: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--beige);
+            border-radius: 0.5rem;
+            background: var(--warm);
+            color: var(--charcoal);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--terracotta);
+            box-shadow: 0 0 0 3px rgba(209, 122, 104, 0.1);
+        }
+
+        .contact-form button {
+            width: 100%;
+        }
+
+        .social-links {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .social-links p {
+            color: var(--charcoal);
+            opacity: 0.7;
+            margin-bottom: 1rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .social-icons a {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--warm);
+            border-radius: 50%;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--terracotta);
+            color: var(--cream);
+            transform: scale(1.1);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--charcoal);
+            color: var(--cream);
+            padding: 3rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-grid h3 {
+            font-size: 1.3rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+        }
+
+        .footer-grid h4 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-grid p {
+            color: rgba(251, 248, 243, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .footer-grid ul {
+            list-style: none;
+        }
+
+        .footer-grid ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-grid ul a {
+            color: rgba(251, 248, 243, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-grid ul a:hover {
+            color: var(--terracotta);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(251, 248, 243, 0.2);
+            padding-top: 1rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-bottom p {
+            color: rgba(251, 248, 243, 0.6);
+            font-size: 0.9rem;
+            margin: 0.25rem 0;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-desktop { display: none; }
+            .menu-toggle { display: block; }
+            .nav-mobile.active { display: flex; }
+            .about-grid { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .hero-buttons .btn { width: 100%; max-width: 300px; }
+            .form-row { grid-template-columns: 1fr; }
+            .contact-form { padding: 2rem; }
+            .stats { grid-template-columns: 1fr; }
+            section { padding: 3rem 1rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            section h2 { font-size: 1.8rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Sharan</div>
+            <nav class="nav-desktop">
+                <a href="#home">Accueil</a>
+                <a href="#about">À propos</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#skills">Compétences</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+        <nav class="nav-mobile" id="navMobile">
+            <a href="#home">Accueil</a>
+            <a href="#about">À propos</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#skills">Compétences</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="accent-line"></div>
+            <h1>Créativité & <span class="highlight">Stratégie</span></h1>
+            <p class="hero-subtitle">Communication, Marketing Digital & Audiovisuel</p>
+            <p class="hero-description">Découvrez mes projets académiques et réalisations qui reflètent ma passion pour la création d'expériences mémorables et engageantes.</p>
+            <div class="hero-buttons">
+                <a href="#portfolio" class="btn btn-primary">Voir mes projets</a>
+                <a href="#contact" class="btn btn-secondary">Parlons de votre projet</a>
+            </div>
+            <div class="scroll-indicator">↓</div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div>
+                    <div class="image-placeholder">Photo (ajoutée plus tard)</div>
+                </div>
+                <div class="about-content">
+                    <h2>Jeune créatrice passionnée</h2>
+                    <p>Je suis une jeune diplômée en communication, marketing digital et audiovisuel avec une passion pour créer des contenus engageants et des stratégies créatives.</p>
+                    <p>À travers mes projets académiques, j'ai développé une expertise en conception visuelle, stratégie de contenu, production vidéo et gestion de projets créatifs.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">Projets</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">5+</div>
+                            <div class="stat-label">Domaines</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Passionnée</div>
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn btn-primary">En savoir plus →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <h2>Portfolio</h2>
+                <p>Découvrez mes réalisations académiques dans les domaines de la communication, du marketing digital et de l'audiovisuel.</p>
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="tous">Tous</button>
+                <button class="filter-btn" data-filter="communication">Communication</button>
+                <button class="filter-btn" data-filter="marketing">Marketing</button>
+                <button class="filter-btn" data-filter="audiovisuel">Audiovisuel</button>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card" data-category="communication">
+                    <div class="project-image">Image (ajoutée plus tard)</div>
+                    <div class="project-badge">Communication</div>
+                    <div class="project-content">
+                        <h3>Projet 1</h3>
+                        <p>Description à ajouter</p>
+                        <div class="project-meta">
+                            <div>
+                                <span class="meta-label">CONTEXTE</span>
+                                <p>À remplir</p>
+                            </div>
+                            <div>
+                                <span class="meta-label">RÉSULTATS</span>
+                                <p>À remplir</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-small">Voir →</button>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="marketing">
+                    <div class="project-image">Image (ajoutée plus tard)</div>
+                    <div class="project-badge">Marketing</div>
+                    <div class="project-content">
+                        <h3>Projet 2</h3>
+                        <p>Description à ajouter</p>
+                        <div class="project-meta">
+                            <div>
+                                <span class="meta-label">CONTEXTE</span>
+                                <p>À remplir</p>
+                            </div>
+                            <div>
+                                <span class="meta-label">RÉSULTATS</span>
+                                <p>À remplir</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-small">Voir →</button>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="audiovisuel">
+                    <div class="project-image">Image (ajoutée plus tard)</div>
+                    <div class="project-badge">Audiovisuel</div>
+                    <div class="project-content">
+                        <h3>Projet 3</h3>
+                        <p>Description à ajouter</p>
+                        <div class="project-meta">
+                            <div>
+                                <span class="meta-label">CONTEXTE</span>
+                                <p>À remplir</p>
+                            </div>
+                            <div>
+                                <span class="meta-label">RÉSULTATS</span>
+                                <p>À remplir</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-small">Voir →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2>Expertise & Compétences</h2>
+                <p>Une combinaison unique de talents créatifs et compétences techniques.</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skills-card">
+                    <h3>Communication</h3>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Copywriting</span><span>90%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Stratégie narrative</span><span>85%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Communication digitale</span><span>88%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 88%"></div></div>
+                    </div>
+                </div>
+
+                <div class="skills-card">
+                    <h3>Marketing Digital</h3>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Social Media</span><span>90%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>SEO/SEM</span><span>82%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 82%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Email Marketing</span><span>85%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+                    </div>
+                </div>
+
+                <div class="skills-card">
+                    <h3>Audiovisuel</h3>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Montage vidéo</span><span>88%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 88%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Cinématographie</span><span>85%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Motion Design</span><span>82%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 82%"></div></div>
+                    </div>
+                </div>
+
+                <div class="skills-card">
+                    <h3>Outils & Logiciels</h3>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Adobe Suite</span><span>90%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Figma</span><span>85%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Notion</span><span>88%</span></div>
+                        <div class="skill-bar"><div class="skill-fill" style="width: 88%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Parlons de votre projet</h2>
+                <p>Je serais ravie de discuter de vos besoins et d'explorer comment je peux contribuer au succès de votre projet.</p>
+            </div>
+
+            <div class="contact-info">
+                <div class="info-card">
+                    <div class="info-icon">📧</div>
+                    <h3>Email</h3>
+                    <p>votreemail@exemple.com</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">📞</div>
+                    <h3>Téléphone</h3>
+                    <p>+33 6 XX XX XX XX</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <h3>Localisation</h3>
+                    <p>Ville, Pays</p>
+                </div>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+                <div class="form-row">
+                    <input type="text" placeholder="Votre nom" required>
+                    <input type="email" placeholder="Votre email" required>
+                </div>
+                <input type="text" placeholder="Sujet" required>
+                <textarea placeholder="Votre message..." rows="6" required></textarea>
+                <button type="submit" class="btn btn-primary">Envoyer mon message</button>
+            </form>
+
+            <div class="social-links">
+                <p>Retrouvez-moi aussi sur :</p>
+                <div class="social-icons">
+                    <a href="#">💼</a>
+                    <a href="#">📸</a>
+                    <a href="#">🎨</a>
+                    <a href="#">🎬</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h3>Sharan</h3>
+                <p>Portfolio créatif en communication, marketing digital et audiovisuel.</p>
+            </div>
+            <div>
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#skills">Compétences</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Ressources</h4>
+                <ul>
+                    <li><a href="#contact">Me contacter</a></li>
+                    <li><a href="#contact">Politique</a></li>
+                    <li><a href="#contact">Mentions légales</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Sharan Singh. Tous droits réservés.</p>
+            <p>Designed with ❤️ and creativity</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navMobile = document.getElementById('navMobile');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                navMobile.classList.toggle('active');
+            });
+        }
+
+        const mobileLinks = document.querySelectorAll('.nav-mobile a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMobile.classList.remove('active');
+            });
+        });
+
+        const header = document.querySelector('.header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                const filterValue = button.getAttribute('data-filter');
+                projectCards.forEach(card => {
+                    if (filterValue === 'tous' || card.getAttribute('data-category') === filterValue) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Merci ! Votre message a été reçu.');
+                contactForm.reset();
+            });
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
